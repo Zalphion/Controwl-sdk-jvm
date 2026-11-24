@@ -1,4 +1,5 @@
 import com.zalphion.featurecontrol.ApplicationProperty;
+import examples.BusinessModule;
 import com.zalphion.featurecontrol.FeatureFlag;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -15,8 +16,8 @@ public class BusinessModuleTest {
     private int excitementLevel = 3;
 
     private final BusinessModule module = new BusinessModule(
-            FeatureFlag.create(recipient ->
-                    betaUsers.contains(recipient) ? "on" : dashboardEnabled ? "on" : "off"
+            FeatureFlag.create(subject ->
+                    betaUsers.contains(subject.id()) ? "on" : dashboardEnabled ? "on" : "off"
             ),
             ApplicationProperty.create(() -> excitementLevel)
     );

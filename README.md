@@ -12,7 +12,9 @@ Official Java SDK for the Feature Control Platform.
 
 All other dependencies are carefully selected and shaded to be minimal and non-intrusive across a wide range of legacy dependency graphs.
 
-## Quickstart
+If your engineering culture supports an up-to-date stack, [Zalphion/FeatureControl-sdk-kotlin]() is recommended.
+
+## examples.Quickstart
 
 ```kotlin
 dependencies {
@@ -21,7 +23,7 @@ dependencies {
 ```
 
 ```java
-public class Quickstart {
+public class examples.Quickstart {
 
     public static void main(String[] args) throws IOException, InterruptedException {
         /*
