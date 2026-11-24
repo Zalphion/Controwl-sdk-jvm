@@ -3,7 +3,6 @@ package com.zalphion.featurecontrol.source;
 import com.zalphion.featurecontrol.dto.ApplicationDto;
 import com.zalphion.featurecontrol.dto.JsonAdapters;
 import com.zalphion.featurecontrol.lib.Result;
-import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 
 import java.io.ByteArrayOutputStream;
@@ -12,23 +11,24 @@ import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-@AllArgsConstructor
 public class StaticApplicationSource extends ApplicationSource {
-    private final @lombok.NonNull Supplier<Result<ApplicationDto>> supplier;
+    private final Supplier<Result<ApplicationDto>> supplier;
 
-    public StaticApplicationSource(
-            @NonNull @lombok.NonNull Result<@NonNull ApplicationDto> result
-    ) {
-        supplier = () -> result;
+    public StaticApplicationSource(Supplier<Result<ApplicationDto>> supplier) {
+        this.supplier = supplier;
     }
 
-    public StaticApplicationSource(@NonNull @lombok.NonNull ApplicationDto bundle) {
-        supplier = () -> Result.success(bundle);
+    public StaticApplicationSource(@NonNull Result<@NonNull ApplicationDto> result) {
+        this(() -> result);
+    }
+
+    public StaticApplicationSource(@NonNull ApplicationDto bundle) {
+        this(() -> Result.success(bundle));
     }
 
     private static final int CHUNK_SIZE = 4096;
 
-    public static @NonNull ApplicationSource fromString(@NonNull @lombok.NonNull String json) {
+    public static @NonNull ApplicationSource fromString(@NonNull String json) {
         try {
             var result = Optional.ofNullable(JsonAdapters.applicationBundle.fromJson(json))
                     .map(Result::success)
@@ -40,8 +40,8 @@ public class StaticApplicationSource extends ApplicationSource {
     }
 
     public static @NonNull ApplicationSource fromClasspath(
-            @NonNull @lombok.NonNull String absolutePath,
-            @NonNull @lombok.NonNull ClassLoader classLoader
+            @NonNull String absolutePath,
+            @NonNull ClassLoader classLoader
     ) {
         try (var stream = classLoader.getResourceAsStream(absolutePath)) {
             if (stream == null) throw new IllegalArgumentException("Could not find bundle at " + absolutePath);
@@ -66,13 +66,13 @@ public class StaticApplicationSource extends ApplicationSource {
     }
 
     public static @NonNull ApplicationSource fromClasspath(
-            @NonNull @lombok.NonNull String absolutePath
+            @NonNull String absolutePath
     ) throws IOException {
         return fromClasspath(absolutePath, Thread.currentThread().getContextClassLoader());
     }
 
     @Override
-    protected @NonNull @lombok.NonNull Result<ApplicationDto> getInternal() {
+    protected @NonNull Result<ApplicationDto> getInternal() {
         return supplier.get();
     }
 

@@ -11,42 +11,42 @@ public sealed interface OperatorDto {
 
     boolean evaluate(@Nullable String attributeValue);
 
-    record StringEqualTo(@NonNull @lombok.NonNull String operand) implements OperatorDto {
+    record StringEqualTo(@NonNull String operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             return operand.equals(attributeValue);
         }
     }
 
-    record StringEndsWith(@NonNull @lombok.NonNull String operand) implements OperatorDto {
+    record StringEndsWith(@NonNull String operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             return attributeValue != null && attributeValue.endsWith(operand);
         }
     }
 
-    record StringStartsWith(@NonNull @lombok.NonNull String operand) implements OperatorDto {
+    record StringStartsWith(@NonNull String operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             return attributeValue != null && attributeValue.startsWith(operand);
         }
     }
 
-    record StringContains(@NonNull @lombok.NonNull String operand) implements OperatorDto {
+    record StringContains(@NonNull String operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             return attributeValue != null && attributeValue.contains(operand);
         }
     }
 
-    record StringIn(@NonNull @lombok.NonNull Set<String> operand) implements OperatorDto {
+    record StringIn(@NonNull Set<String> operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             return attributeValue != null && operand.contains(attributeValue);
         }
     }
 
-    record NumberEqualTo(@NonNull @lombok.NonNull BigDecimal operand) implements OperatorDto {
+    record NumberEqualTo(@NonNull BigDecimal operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             if (attributeValue == null) return false;
@@ -59,7 +59,7 @@ public sealed interface OperatorDto {
         }
     }
 
-    record NumberLessThan(@NonNull @lombok.NonNull BigDecimal operand) implements OperatorDto {
+    record NumberLessThan(@NonNull BigDecimal operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             if (attributeValue == null) return false;
@@ -72,7 +72,7 @@ public sealed interface OperatorDto {
         }
     }
 
-    record NumberGreaterThan(@NonNull @lombok.NonNull BigDecimal operand) implements OperatorDto {
+    record NumberGreaterThan(@NonNull BigDecimal operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             if (attributeValue == null) return false;
@@ -85,7 +85,7 @@ public sealed interface OperatorDto {
         }
     }
 
-    record NumberIn(@NonNull @lombok.NonNull Set<BigDecimal> operand) implements OperatorDto {
+    record NumberIn(@NonNull Set<BigDecimal> operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             if (attributeValue == null) return false;
@@ -110,7 +110,7 @@ public sealed interface OperatorDto {
         }
     }
 
-    record StringSetContains(@NonNull @lombok.NonNull String operand) implements OperatorDto {
+    record StringSetContains(@NonNull String operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             if (attributeValue == null) return false;
@@ -120,7 +120,7 @@ public sealed interface OperatorDto {
         }
     }
 
-    record NumberSetContains(@NonNull @lombok.NonNull BigDecimal operand) implements OperatorDto {
+    record NumberSetContains(@NonNull BigDecimal operand) implements OperatorDto {
         @Override
         public boolean evaluate(@Nullable String attributeValue) {
             if (attributeValue == null) return false;

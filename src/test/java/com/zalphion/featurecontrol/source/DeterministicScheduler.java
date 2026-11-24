@@ -11,8 +11,6 @@
 
 package com.zalphion.featurecontrol.source;
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 
 import java.time.Duration;
@@ -20,12 +18,15 @@ import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.*;
 
-@RequiredArgsConstructor
 public class DeterministicScheduler implements ScheduledExecutorService {
 
     private final Queue<SimpleScheduleTask<?>> tasks = emptyTaskList();
-    private @Getter boolean isShutdown = false;
-    private @NonNull @lombok.NonNull Instant clock;
+    private boolean isShutdown = false;
+    private @NonNull Instant clock;
+
+    public DeterministicScheduler(@NonNull Instant clock) {
+        this.clock = clock;
+    }
 
     public DeterministicScheduler() {
         this(Instant.parse("2026-01-01T12:00:00Z"));
@@ -36,12 +37,12 @@ public class DeterministicScheduler implements ScheduledExecutorService {
     }
 
     @Override
-    public @NonNull Future<?> submit(@NonNull @lombok.NonNull Runnable task) {
+    public @NonNull Future<?> submit(@NonNull Runnable task) {
         return schedule(task, 0, TimeUnit.SECONDS);
     }
 
     @Override
-    public @NonNull <T> Future<T> submit(@NonNull @lombok.NonNull Callable<T> task) {
+    public @NonNull <T> Future<T> submit(@NonNull Callable<T> task) {
         return schedule(task, 0, TimeUnit.SECONDS);
     }
 
@@ -97,6 +98,11 @@ public class DeterministicScheduler implements ScheduledExecutorService {
         isShutdown = true;
     }
 
+    @Override
+    public boolean isShutdown() {
+        return isShutdown;
+    }
+
     public void clear() {
         tasks.clear();
     }
@@ -109,7 +115,7 @@ public class DeterministicScheduler implements ScheduledExecutorService {
         tick(Duration.ZERO);
     }
 
-    public void tick(@NonNull @lombok.NonNull Duration duration) {
+    public void tick(@NonNull Duration duration) {
         var endOfPeriod = clock.plus(duration);
         while(true) {
             if (!runNextTask(endOfPeriod)) break;
@@ -117,7 +123,7 @@ public class DeterministicScheduler implements ScheduledExecutorService {
         clock = endOfPeriod;
     }
 
-    private boolean runNextTask(@NonNull @lombok.NonNull Instant endOfPeriod) {
+    private boolean runNextTask(@NonNull Instant endOfPeriod) {
         var nextTasks = emptyTaskList();
         boolean ranSomething = false;
         boolean execute = true;
@@ -151,7 +157,7 @@ public class DeterministicScheduler implements ScheduledExecutorService {
     }
 
     @Override
-    public @NonNull <T> Future<T> submit(@NonNull @lombok.NonNull Runnable task, T result) {
+    public @NonNull <T> Future<T> submit(@NonNull Runnable task, T result) {
         return schedule(
                 () -> { task.run(); return result; },
                 0,
@@ -213,7 +219,7 @@ public class DeterministicScheduler implements ScheduledExecutorService {
         return new UnsupportedOperationException("cannot perform blocking wait on a task scheduled on a " + getClass().getSimpleName());
     }
 
-    private static @NonNull Duration asDuration(long delay, @NonNull @lombok.NonNull TimeUnit unit) {
+    private static @NonNull Duration asDuration(long delay, @NonNull TimeUnit unit) {
         return Duration.ofMillis(TimeUnit.MILLISECONDS.convert(delay, unit));
     }
 }

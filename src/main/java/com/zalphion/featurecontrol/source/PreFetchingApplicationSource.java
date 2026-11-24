@@ -2,9 +2,9 @@ package com.zalphion.featurecontrol.source;
 
 import com.zalphion.featurecontrol.dto.ApplicationDto;
 import com.zalphion.featurecontrol.lib.Result;
-import lombok.*;
-import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.util.concurrent.Executors;
@@ -12,15 +12,15 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
-@Slf4j
 public class PreFetchingApplicationSource extends ApplicationSource {
-    private final @lombok.NonNull ApplicationSource inner;
-    private final @lombok.NonNull Duration retryInterval;
-    private final @lombok.NonNull ScheduledExecutorService scheduler;
+    private final @NonNull ApplicationSource inner;
+    private final @NonNull Duration retryInterval;
+    private final @NonNull ScheduledExecutorService scheduler;
 
     private final AtomicReference<ApplicationDto> cache = new AtomicReference<>();
+    private final Logger logger = LoggerFactory.getLogger(getClass());
 
-    public PreFetchingApplicationSource(@NonNull @lombok.NonNull ApplicationSource inner) {
+    public PreFetchingApplicationSource(@NonNull ApplicationSource inner) {
         this(inner, Duration.ofSeconds(10), Duration.ofSeconds(1), Executors.newSingleThreadScheduledExecutor(runnable -> {
             var thread = Executors.defaultThreadFactory().newThread(runnable);
             thread.setDaemon(true); // ensure executor doesn't keep the application alive
@@ -29,10 +29,10 @@ public class PreFetchingApplicationSource extends ApplicationSource {
     }
 
     public PreFetchingApplicationSource(
-            @NonNull @lombok.NonNull ApplicationSource inner,
-            @NonNull @lombok.NonNull Duration refreshInterval,
-            @NonNull @lombok.NonNull Duration retryInterval,
-            @NonNull @lombok.NonNull ScheduledExecutorService scheduler
+            @NonNull ApplicationSource inner,
+            @NonNull Duration refreshInterval,
+            @NonNull Duration retryInterval,
+            @NonNull ScheduledExecutorService scheduler
     ) {
         this.inner = inner;
         this.retryInterval = retryInterval;
@@ -42,7 +42,7 @@ public class PreFetchingApplicationSource extends ApplicationSource {
     }
 
     @Override
-    protected @NonNull @lombok.NonNull Result<ApplicationDto> getInternal() {
+    protected @NonNull Result<ApplicationDto> getInternal() {
         return Result.successOr(cache.get(), () -> "A bundle has not yet been successfully fetched");
     }
 
@@ -59,18 +59,18 @@ public class PreFetchingApplicationSource extends ApplicationSource {
             inner.get().peek(value -> {
                 var previous = cache.getAndSet(value);
                 if (previous == null) {
-                    log.debug("Ready");
+                    logger.debug("Ready");
                 } else {
-                    log.trace("Refreshed");
+                    logger.trace("Refreshed");
                 }
             }).peekFailure(message -> {
-                    log.warn(message);
+                logger.warn(message);
                     if (cache.get() == null && !scheduler.isShutdown()) {
                         scheduler.schedule(this::fetchNow, retryInterval.toMillis(), TimeUnit.MILLISECONDS);
                     }
             });
         } catch (RuntimeException e) {
-            log.warn("Error refreshing SDK Bundle", e);
+            logger.warn("Error refreshing SDK Bundle", e);
         }
     }
 }

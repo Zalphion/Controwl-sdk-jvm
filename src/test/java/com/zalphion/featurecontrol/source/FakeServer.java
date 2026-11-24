@@ -7,8 +7,6 @@ import io.javalin.Javalin;
 import io.javalin.http.Context;
 import io.javalin.http.HttpStatus;
 import jakarta.servlet.http.HttpServletRequest;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 
 import java.time.Duration;
@@ -16,11 +14,16 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-@RequiredArgsConstructor
 public class FakeServer {
 
-    private final @Getter List<Pair<String, HttpStatus>> responses = new CopyOnWriteArrayList<>();
+    private final List<Pair<String, HttpStatus>> responses = new CopyOnWriteArrayList<>();
     private final Map<String, ApplicationDto> bundles = new ConcurrentHashMap<>();
+    private final @NonNull Duration maxAge;
+
+    public FakeServer(@NonNull Duration maxAge) {
+        this.maxAge = maxAge;
+    }
+
     private final @NonNull Javalin app = Javalin.create(config -> {
 
         config.routes.get("/sdkapi/v1/bundle", this::getBundle);
@@ -33,11 +36,15 @@ public class FakeServer {
         config.startup.showJavalinBanner = false;
     });
 
-    private final @NonNull @Getter Duration maxAge;
+
 
     public FakeServer withBundle(String sdkKey, ApplicationDto bundle) {
         bundles.put(sdkKey, bundle);
         return this;
+    }
+
+    public @NonNull List<@NonNull Pair<@NonNull String, @NonNull HttpStatus>> getResponses() {
+        return Collections.unmodifiableList(responses);
     }
 
     public int start() {

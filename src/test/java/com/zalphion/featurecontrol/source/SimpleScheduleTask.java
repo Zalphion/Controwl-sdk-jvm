@@ -1,29 +1,35 @@
 package com.zalphion.featurecontrol.source;
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Objects;
 import java.util.concurrent.*;
 
-@RequiredArgsConstructor
 class SimpleScheduleTask<T> implements ScheduledFuture<T> {
-    private final @NonNull @lombok.NonNull Instant clock;
-    private final @NonNull @lombok.NonNull Callable<T> callable;
-    private final Duration period;
-    private final @Getter Instant timeToRun;
+    private final @NonNull Instant clock;
+    private final @NonNull Callable<T> callable;
+    private final @Nullable Duration period;
+    private final @NonNull Instant timeToRun;
 
-    private @Getter boolean isCancelled = false, isDone = false;
+    public SimpleScheduleTask(@NonNull Instant clock, @NonNull Callable<T> callable, @Nullable Duration period, @NonNull Instant timeToRun) {
+        this.clock = clock;
+        this.callable = callable;
+        this.period = period;
+        this.timeToRun = timeToRun;
+    }
+
+    private boolean isCancelled = false, isDone = false;
     private T result = null;
     private Throwable error = null;
 
     public SimpleScheduleTask(
-            @NonNull @lombok.NonNull Instant clock,
-            @NonNull @lombok.NonNull Callable<T> callable,
-            @NonNull @lombok.NonNull Instant timeToRun,
-            Duration period
+            @NonNull Instant clock,
+            @NonNull Callable<T> callable,
+            @NonNull Instant timeToRun,
+            @Nullable Duration period
     ) {
         this.clock = clock;
         this.callable = callable;
@@ -39,8 +45,22 @@ class SimpleScheduleTask<T> implements ScheduledFuture<T> {
         return period != null;
     }
 
-    public long getDelay(@NonNull @lombok.NonNull TimeUnit unit) {
+    public @NonNull Instant getTimeToRun() {
+        return timeToRun;
+    }
+
+    public long getDelay(@NonNull TimeUnit unit) {
         return unit.convert(timeToRun.toEpochMilli() - clock.toEpochMilli(), TimeUnit.MILLISECONDS);
+    }
+
+    @Override
+    public boolean isCancelled() {
+        return isCancelled;
+    }
+
+    @Override
+    public boolean isDone() {
+        return isDone;
     }
 
     @Override
@@ -66,7 +86,7 @@ class SimpleScheduleTask<T> implements ScheduledFuture<T> {
     }
 
     @Override
-    public T get(long timeout, @NonNull @lombok.NonNull TimeUnit unit) throws ExecutionException {
+    public T get(long timeout, @NonNull TimeUnit unit) throws ExecutionException {
         return get();
     }
 
@@ -84,7 +104,8 @@ class SimpleScheduleTask<T> implements ScheduledFuture<T> {
         }
     }
 
-    public SimpleScheduleTask<T> atNextExecutionTimeAfter(@NonNull @lombok.NonNull Instant clock) {
+    public SimpleScheduleTask<T> atNextExecutionTimeAfter(@NonNull Instant clock) {
+        Objects.requireNonNull(period);
         return new SimpleScheduleTask<>(clock, callable, period, clock.plus(period));
     }
 }

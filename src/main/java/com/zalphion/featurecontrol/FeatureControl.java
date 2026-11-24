@@ -17,7 +17,7 @@ public class FeatureControl {
     private final @NonNull URI baseUri;
     private final @NonNull OkHttpClient client;
 
-    public FeatureControl(@NonNull @lombok.NonNull URI baseUri) {
+    public FeatureControl(@NonNull URI baseUri) {
         this.baseUri = baseUri;
         client = new OkHttpClient.Builder().followRedirects(false).build();
     }
@@ -26,11 +26,11 @@ public class FeatureControl {
         return new FeatureControl(URI.create("https://cloud.featurecontrol.app"));
     }
 
-    public static @NonNull FeatureControl custom(@NonNull @lombok.NonNull URI baseUri) {
+    public static @NonNull FeatureControl custom(@NonNull URI baseUri) {
         return new FeatureControl(baseUri);
     }
 
-    public static @NonNull FeatureControl custom(@NonNull @lombok.NonNull String baseUri) throws URISyntaxException {
+    public static @NonNull FeatureControl custom(@NonNull String baseUri) throws URISyntaxException {
         return new FeatureControl(new URI(baseUri));
     }
 
@@ -48,7 +48,7 @@ public class FeatureControl {
         }
     }
 
-    public @NonNull Result<ApplicationDto> getBundle(@NonNull @lombok.NonNull String sdkKey) {
+    public @NonNull Result<ApplicationDto> getBundle(@NonNull String sdkKey) {
         Request request;
         try {
             request = new Request.Builder()
@@ -79,7 +79,7 @@ public class FeatureControl {
         });
     }
 
-    public @NonNull ApplicationSource toFeatureSource(@NonNull @lombok.NonNull String sdkKey) {
+    public @NonNull ApplicationSource toFeatureSource(@NonNull String sdkKey) {
         return new HttpApplicationSource(this, sdkKey);
     }
 

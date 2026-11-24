@@ -1,7 +1,6 @@
 plugins {
     `java-library`
     `java-test-fixtures`
-    alias(libs.plugins.lombok)
     alias(libs.plugins.maven.publish)
     alias(libs.plugins.catalog.update)
 }

@@ -120,7 +120,7 @@ public class PreFetchingApplicationSourceTest {
         assertThat(property.getValue()).isEqualTo("foo");
     }
 
-    private static ApplicationDto buildFeatures(@NonNull @lombok.NonNull String propValue) {
+    private static ApplicationDto buildFeatures(@NonNull String propValue) {
         return new ApplicationDto(Map.of("prop", propValue), Map.of());
     }
 }

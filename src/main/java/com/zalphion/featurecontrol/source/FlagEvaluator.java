@@ -21,8 +21,8 @@ class FlagEvaluator {
     private static final Base64.Decoder saltDecoder = Base64.getDecoder();
 
     static @NonNull Result<String> evaluate(
-            @NonNull @lombok.NonNull FlagDto flag,
-            @NonNull @lombok.NonNull Subject subject
+            @NonNull FlagDto flag,
+            @NonNull Subject subject
     ) {
         var overrideValue = flag.overrides().get(subject.id());
         if (overrideValue != null) return Result.success(overrideValue);
@@ -38,8 +38,8 @@ class FlagEvaluator {
 
     private static @Nullable String evaluate(
             byte[] flagSalt,
-            @NonNull @lombok.NonNull AudienceDto audience,
-            @NonNull @lombok.NonNull Subject subject
+            @NonNull AudienceDto audience,
+            @NonNull Subject subject
     ) {
         var matches = audience.operator() == AudienceDto.LogicalOperator.And
                 ? audience.rules().stream().allMatch(rule -> evaluate(rule, subject))
@@ -65,8 +65,8 @@ class FlagEvaluator {
     }
 
     private static boolean evaluate(
-            @NonNull @lombok.NonNull RuleDto rule,
-            @NonNull @lombok.NonNull Subject subject
+            @NonNull RuleDto rule,
+            @NonNull Subject subject
     ) {
         var attribute = subject.getAttribute(rule.attributeRef());
         return rule.operator().evaluate(attribute) != rule.negated();

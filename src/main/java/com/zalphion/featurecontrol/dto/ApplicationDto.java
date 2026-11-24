@@ -8,8 +8,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public record ApplicationDto(
-    @NonNull @lombok.NonNull Map<@NonNull String, String> properties,
-    @NonNull @lombok.NonNull Map<@NonNull String, FlagDto> flags
+    @NonNull Map<@NonNull String, String> properties,
+    @NonNull Map<@NonNull String, FlagDto> flags
 ) {
     public @NonNull ApplicationSource toSource() {
         return new StaticApplicationSource(this);
@@ -23,22 +23,22 @@ public record ApplicationDto(
         private final Map<String, String> properties = new HashMap<>();
         private final Map<String, FlagDto> flags = new HashMap<>();
 
-        public @NonNull Builder property(@NonNull @lombok.NonNull String key, @NonNull @lombok.NonNull String value) {
+        public @NonNull Builder property(@NonNull String key, @NonNull String value) {
             this.properties.put(key, value);
             return this;
         }
 
-        public @NonNull Builder properties(@NonNull @lombok.NonNull Map<@NonNull String, @NonNull String> properties) {
+        public @NonNull Builder properties(@NonNull Map<@NonNull String, @NonNull String> properties) {
             this.properties.putAll(properties);
             return this;
         }
 
-        public @NonNull Builder flag(@NonNull @lombok.NonNull String key, @NonNull @lombok.NonNull FlagDto flag) {
+        public @NonNull Builder flag(@NonNull String key, @NonNull FlagDto flag) {
             this.flags.put(key, flag);
             return this;
         }
 
-        public @NonNull Builder flags(@NonNull @lombok.NonNull Map<@NonNull String, @NonNull FlagDto> flags) {
+        public @NonNull Builder flags(@NonNull Map<@NonNull String, @NonNull FlagDto> flags) {
             this.flags.putAll(flags);
             return this;
         }
