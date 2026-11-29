@@ -1,58 +1,18 @@
 package examples;
 
-import com.zalphion.featurecontrol.ApplicationProperty;
-import com.zalphion.featurecontrol.FeatureControl;
-import com.zalphion.featurecontrol.FeatureFlag;
-import com.zalphion.featurecontrol.source.ApplicationSource;
+import com.zalphion.controwl.Controwl;
+import com.zalphion.controwl.FeatureFlag;
 
 public class Quickstart {
 
-    public static void main(String[] args) throws InterruptedException {
-        /*
-         * Build a FeatureFlags instance from the Feature Control: Canada region.
-         * The pre-fetching wrapper will cache the latest data and periodically refresh it.
-         */
-        final ApplicationSource source = FeatureControl.cloud()
-                .toFeatureSource(System.getenv("FEATURE_CONTROL_SDK_KEY"))
-                .preFetching();
+    public static void main(String[] args) {
+        // Build a client
+        final Controwl features = Controwl.cloud(System.getenv("CONTROWL_SDK_KEY"));
 
-        /*
-         * You can define a property or flag on init and share it within your application;
-         * this is the idiomatic way to use FeatureControl.
-         */
-        ApplicationProperty<String> greetingProperty = source.property("greeting", "hello");
-        FeatureFlag myFeatureFlag = source.flag("my-feature", "off");
+        // Make a reference to a particular flag and inject it into your application
+        final FeatureFlag myFeature = features.flag("my-feature", "default-variant");
 
-        /*
-         * Wait for the application to start.
-         * This gives the preFetcher time to download the latest ApplicationBundle.
-         *
-         * If your application is synchronous (e.g. a CLI tool), don't use the preFetcher.
-         */
-        Thread.sleep(2000);  // for illustrative purposes only; simulating server startup
-
-        /*
-         * Get the latest property value.
-         * If a bundle isn't ready in time, returns the default value.
-         */
-        System.out.println(greetingProperty.getValue());
-
-        /*
-         * Evaluate the flag for a recipient.
-         * Different recipients may result in different variants, based on your remote configuration.
-         * You must always provide a default in case the flag is not defined.
-         */
-        switch(myFeatureFlag.getVariant("user1")) {
-            case "on":
-                System.out.println("Do cool thing");
-                break;
-            case "both":
-                System.out.println("Do cool thing");
-            case "off":
-                System.out.println("Don't do cool thing");
-                break;
-            default:
-                System.out.println("Unknown variant");
-        }
+        // evaluate it for a particular subject at any time
+        final String currentVariant = myFeature.getVariant("user1");
     }
 }

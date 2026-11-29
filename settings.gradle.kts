@@ -1,1 +1,1 @@
-rootProject.name = "FeatureControl-sdk-java"
+rootProject.name = "Controwl-sdk-java"

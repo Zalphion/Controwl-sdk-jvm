@@ -1,40 +1,31 @@
 package examples;
 
-import com.zalphion.featurecontrol.FeatureControl;
-import com.zalphion.featurecontrol.source.ApplicationSource;
-
-import java.net.URI;
+import com.zalphion.controwl.Controwl;
+import io.javalin.Javalin;
+import io.javalin.http.ContentType;
 
 public class Main {
     public static void main(String[] args) throws Exception {
 
-        /*
-         * Step 1: Init FeatureSource
-         * Using an embedded API key to pull features from a self-hosted Feature Control instance.
-         * Pre-fetching and periodically refreshing for non-blocking operation.
-         */
-        final ApplicationSource source = FeatureControl.custom(URI.create(System.getenv("FEATURE_CONTROL_HOST")))
-                .toFeatureSource(System.getenv("FEATURE_CONTROL_SDK_KEY"))
-                .preFetching();
+        final Controwl source = Controwl.custom(
+                System.getenv("CONTROWL_HOST"),
+                System.getenv("CONTROWL_SDK_KEY")
+        ).preFetching();
 
-        /*
-         * Step 2: Configure your Application
-         * Create feature flags and property references.
-         * Inject them into your application; they will always be up to date with the FeatureSource.
-         */
-        final BusinessModule module = new BusinessModule(
+        final AppModule module = new AppModule(
                 source.flag("dashboard", "off"),
                 source.property("excitement", Integer::parseInt, 1)
         );
 
-        /*
-         * Step 3: Start Application
-         */
-        // start server
-        while(true) {
-            System.out.println(module.renderIndex("user1"));
+        // Start a web server to server the dashboard
+        Javalin.create(config -> {
+            config.routes.get("/", ctx -> {
+                final var html = module.renderIndex("user1");
+                ctx.result(html);
+                ctx.contentType(ContentType.TEXT_HTML);
+            });
+        }).start(8080);
 
-            Thread.sleep(2000);
-        }
+        Thread.currentThread().join();
     }
 }
