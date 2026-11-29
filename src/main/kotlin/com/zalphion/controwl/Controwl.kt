@@ -19,19 +19,19 @@ fun interface Controwl {
     fun property(name: String, getDefault: () -> String) = property(name, { it }, getDefault)
     fun property(name: String, defaultValue: String) = property(name) { defaultValue }
     fun <T> property(name: String, parse: (String) -> T, getDefault: () -> T) = ApplicationProperty { getBundle()
-        .flatMap { source -> source.properties[name].asResultOr { "Property '$name' not found in source" } }
+        .flatMap { source -> source.properties[name].asResultOr { IllegalStateException("Property '$name' not found in source") } }
         .map(parse)
-        .peekFailure { msg -> logger.trace(msg) }
+        .peekFailure { logger.trace("Could not get property: $name", it) }
         .recover { getDefault() }
     }
 
     // Flags
     fun flag(name: String, defaultVariant: String) = flag(name) { defaultVariant }
-    fun flag(name: String, getDefaultVariant: (String) -> String) =  FeatureFlag { subject -> getBundle()
-            .flatMap { source -> source.flags[name].asResultOr { "Flag '$name' not found in source" } }
+    fun flag(name: String, getDefaultVariant: () -> String) =  FeatureFlag { subject -> getBundle()
+            .flatMap { source -> source.flags[name].asResultOr { IllegalStateException("Flag '$name' not found in source") } }
             .flatMap { flag -> flag.evaluate(subject) }
-            .peekFailure { msg -> logger.trace(msg) }
-            .recover(getDefaultVariant)
+            .peekFailure { logger.trace("Could not evaluate flag: $name", it) }
+            .recover { getDefaultVariant() }
     }
 
     fun preFetching() = PreFetchingControwl(this)

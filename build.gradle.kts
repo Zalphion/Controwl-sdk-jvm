@@ -7,7 +7,6 @@ plugins {
 }
 
 dependencies {
-    api(libs.jspecify)
     api(libs.slf4j.api)
     api(libs.okhttp3)
 

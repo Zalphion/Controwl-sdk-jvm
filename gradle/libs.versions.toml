@@ -15,7 +15,6 @@ maven-publish = "com.vanniktech.maven.publish:0.37.0"
 assertj = "org.assertj:assertj-core:3.27.7"
 forkhandles-time4k = "dev.forkhandles:time4k:2.25.0.0"
 javalin = "io.javalin:javalin:7.3.0"
-jspecify = "org.jspecify:jspecify:1.0.1"
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit" }
 junit-platform-launcher = "org.junit.platform:junit-platform-launcher:6.1.3"

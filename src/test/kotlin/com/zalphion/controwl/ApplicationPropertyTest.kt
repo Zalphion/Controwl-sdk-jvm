@@ -49,7 +49,7 @@ class ApplicationPropertyTest {
 
     @Test
     fun getValue_sourceFailure() {
-        val source = Controwl { ResultK.Failure("foo") }
+        val source = Controwl { ResultK.Failure(IllegalStateException("foo")) }
         Assertions.assertThat(source.property("str", "default").getValue())
             .isEqualTo("default")
     }

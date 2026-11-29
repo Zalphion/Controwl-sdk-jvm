@@ -2,7 +2,7 @@ package com.zalphion.controwl.source
 
 import com.zalphion.controwl.Controwl.Companion.custom
 import com.zalphion.controwl.dto.ApplicationDto
-import com.zalphion.controwl.lib.ResultK
+import com.zalphion.controwl.lib.assertThat
 import io.javalin.http.HttpStatus
 import org.assertj.core.api.Assertions
 import org.junit.jupiter.api.AfterEach
@@ -24,7 +24,7 @@ class HttpControwlTest {
     @Throws(URISyntaxException::class)
     fun get_unauthorized() {
         val features = custom(uri, "key2")
-        Assertions.assertThat(features.getBundle()).isEqualTo(ResultK.Failure<ApplicationDto>("Unexpected status code: 401 -> Unauthorized"))
+        assertThat(features.getBundle()).isFailure(IllegalStateException::class, "Unexpected status code: 401 -> Unauthorized")
         Assertions.assertThat(server.getResponses()).containsExactly(
             "key2" to HttpStatus.UNAUTHORIZED
         )
@@ -34,7 +34,7 @@ class HttpControwlTest {
     @Throws(URISyntaxException::class)
     fun get_present() {
         val features = custom(uri, "key1")
-        Assertions.assertThat(features.getBundle()).isEqualTo(ResultK.Success(bundle))
+        assertThat(features.getBundle()).isSuccess(bundle)
         Assertions.assertThat(server.getResponses()).containsExactly(
             "key1" to HttpStatus.OK
         )

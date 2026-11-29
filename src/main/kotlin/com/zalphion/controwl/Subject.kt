@@ -1,50 +1,34 @@
 package com.zalphion.controwl
 
-import com.zalphion.controwl.dto.NumberSubjectId
-import com.zalphion.controwl.dto.StringSubjectId
-import com.zalphion.controwl.dto.SubjectId
-import com.zalphion.controwl.dto.AttributeRefDto
-import com.zalphion.controwl.dto.NamedAttributeRefDto
-import com.zalphion.controwl.dto.SubjectIdAttributeRefDto
 import se.ansman.kotshi.JsonSerializable
 
 @JsonSerializable
 data class Subject(
-    val id: SubjectId,
-    val attributes: Map<String, AttributeValue>
+    val id: String,
+    val strings: Map<String, String>,
+    val numbers: Map<String, Double>,
+    val booleans: Map<String, Boolean>,
+    val stringSets: Map<String, Set<String>>,
+    val numberSets: Map<String, Set<Double>>,
 ) {
-    fun getAttribute(ref: AttributeRefDto): AttributeValue? = when(ref) {
-        is SubjectIdAttributeRefDto -> id.toAttributeValue()
-        is NamedAttributeRefDto -> attributes[ref.name]
-    }
-
     companion object {
         @JvmStatic
-        fun builder(id: SubjectId) = Builder(id, emptyMap())
-
-        @JvmStatic
-        fun builder(id: String) = builder(StringSubjectId(id))
-
-        @JvmStatic
-        fun builder(id: Double) = builder(NumberSubjectId(id))
+        fun builder() = Builder()
     }
 
     data class Builder(
-        private val name: SubjectId,
-        private val attributes: Map<String, AttributeValue>
+        private val strings: Map<String, String> = emptyMap(),
+        val numbers: Map<String, Double> = emptyMap(),
+        val booleans: Map<String, Boolean> = emptyMap(),
+        val stringSets: Map<String, Set<String>> = emptyMap(),
+        val numberSets: Map<String, Set<Double>> = emptyMap(),
     ) {
-        fun build() = Subject(name, attributes)
+        fun string(name: String, value: String) = copy(strings = strings + (name to value))
+        fun number(name: String, value: Double) = copy(numbers = numbers + (name to value))
+        fun boolean(name: String, value: Boolean) = copy(booleans = booleans + (name to value))
+        fun stringSet(name: String, value: Set<String>) = copy(stringSets = stringSets + (name to value))
+        fun numberSet(name: String, value: Set<Double>) = copy(numberSets = numberSets + (name to value))
 
-        fun attribute(name: String, value: AttributeValue) = copy(
-            attributes = attributes + (name to value)
-        )
-
-        fun attribute(name: String, value: String): Builder = attribute(name, StringAttributeValue(value))
-        fun attribute(name: String, value: Double): Builder = attribute(name, NumberAttributeValue(value))
-        fun attribute(name: String, value: Boolean): Builder = attribute(name, BooleanAttributeValue(value))
-        @JvmName("stringSetAttribute")
-        fun attribute(name: String, values: Set<String>): Builder = attribute(name, StringSetAttributeValue(values))
-        @JvmName("numberSetAttribute")
-        fun attribute(name: String, values: Set<Double>): Builder = attribute(name, NumberSetAttributeValue(values))
+        fun build(id: String) = Subject(id, strings, numbers, booleans, stringSets, numberSets)
     }
 }

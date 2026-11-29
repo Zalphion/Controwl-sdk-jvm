@@ -32,7 +32,7 @@ class PreFetchingControwl @JvmOverloads constructor(
     }
 
     override fun getBundle() = catching {
-        cache.get().asResultOr { "A bundle has not yet been successfully fetched" }
+        cache.get().asResultOr { IllegalStateException("A bundle has not yet been successfully fetched") }
     }
 
     fun shutdown() = scheduler.shutdown()
@@ -51,8 +51,8 @@ class PreFetchingControwl @JvmOverloads constructor(
                 if (logger.isTraceEnabled) {
                     logger.trace(value.toString())
                 }
-            }.peekFailure { message ->
-                logger.warn(message)
+            }.peekFailure { error ->
+                logger.warn("Error refreshing SDK Bundle", error)
                 if (cache.get() == null && !scheduler.isShutdown) {
                     scheduler.schedule(::fetchNow, retryInterval.toMillis(), TimeUnit.MILLISECONDS)
                 }

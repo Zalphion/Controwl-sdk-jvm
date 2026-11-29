@@ -23,21 +23,21 @@ sealed class ConditionDto {
         val operator: OperatorDto,
         val negated: Boolean
     ): ConditionDto() {
-        override fun evaluate(subject: Subject): Boolean {
-            val attribute = subject.getAttribute(attributeRef)
-            return operator.evaluate(attribute) != negated
-        }
+        override fun evaluate(subject: Subject) =
+            operator.evaluate(subject, attributeRef) != negated
     }
 
     @JsonSerializable
     @PolymorphicLabel("all")
     data class All(val conditions: List<Single>) : ConditionDto() {
-        override fun evaluate(subject: Subject) = conditions.all { it.evaluate(subject) }
+        override fun evaluate(subject: Subject) =
+            conditions.all { it.evaluate(subject) }
     }
 
     @JsonSerializable
     @PolymorphicLabel("any")
     data class Any(val conditions: List<Single>): ConditionDto() {
-        override fun evaluate(subject: Subject) = conditions.any { it.evaluate(subject) }
+        override fun evaluate(subject: Subject) =
+            conditions.any { it.evaluate(subject) }
     }
 }

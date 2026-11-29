@@ -24,8 +24,8 @@ class HttpControwl(private val baseUri: URI, private val sdkKey: String) : Contr
                 200 -> response.body
                     ?.let { JsonAdapters.applicationBundle.fromJson(it.source()) }
                     ?.let { ResultK.Success(it) }
-                    ?: ResultK.Failure("Error parsing response")
-                else -> ResultK.Failure("Unexpected status code: ${response.code} -> ${response.message}")
+                    ?: ResultK.Failure(IllegalStateException("Error parsing response"))
+                else -> ResultK.Failure(IllegalStateException("Unexpected status code: ${response.code} -> ${response.message}"))
             }
         }
     }
