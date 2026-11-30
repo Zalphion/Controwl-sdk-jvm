@@ -48,5 +48,5 @@ final String currentVariant = myFeature.evaluate("user1");
 
 ## Examples
 
-Check out the [Examples Module](https://github.com/Zalphion/FeatureControl-sdk-java/tree/examples)
+Check out the [Examples Module](https://github.com/Zalphion/FeatureControl-sdk-java/tree/main/examples)
 to learn how to use the SDK in your application, and control it in your tests.
