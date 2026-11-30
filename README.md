@@ -1,9 +1,10 @@
-# Controwl-sdk-jvm
+# Controwl SDK for JVM
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![License](https://img.shields.io/maven-central/v/com.zalphion.featurecontrol/sdk-java)](https://mvnrepository.com/artifact/com.zalphion.featurecontrol)
 
 Official Java/Kotlin SDK for Zalphion Controwl.
+Evaluate flags and subscribe to properties in your applications.
 
 ## Requirements
 
