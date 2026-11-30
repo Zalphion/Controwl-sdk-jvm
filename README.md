@@ -1,21 +1,39 @@
-# Controwl-sdk-java
+# Controwl-sdk-jvm
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![License](https://img.shields.io/maven-central/v/com.zalphion.featurecontrol/sdk-java)](https://mvnrepository.com/artifact/com.zalphion.featurecontrol)
 
-Official Java SDK for the Feature Control Platform.
+Official Java/Kotlin SDK for Zalphion Controwl.
 
 ## Requirements
 
 - Java 17+
 
-## Quickstart
+## QuickStart
+
+### Gradle
 
 ```kotlin
+
 dependencies {
-    implementation("com.zalphion.controwl:sdk-java:<version>")
+    implementation("com.zalphion.controwl:sdk:<version>")
 }
 ```
+
+### Kotlin
+
+```kotlin
+// Build a client
+val features = Controwl.cloud(System.getenv("CONTROWL_SDK_KEY"))
+
+// Make a reference to a particular flag and inject it into your application
+val myFeature = features.flag("my-feature", "default-variant")
+
+// evaluate it for a particular subject at any time
+val currentVariant = myFeature.evaluate("user1")
+```
+
+### Java
 
 ```java
 // Build a client
@@ -25,10 +43,10 @@ final Controwl features = Controwl.cloud(System.getenv("CONTROWL_SDK_KEY"));
 final FeatureFlag myFeature = features.flag("my-feature", "default-variant");
 
 // evaluate it for a particular subject at any time
-final String currentVariant = myFeature.getVariant("user1");
+final String currentVariant = myFeature.evaluate("user1");
 ```
 
-## Read More
+## Examples
 
-See more [Examples](https://github.com/Zalphion/FeatureControl-sdk-java/tree/main/src/testFixtures/java/example),
-including how to incorporate it into your application, and control it during tests.
+Check out the [Examples Module](https://github.com/Zalphion/FeatureControl-sdk-java/tree/examples)
+to learn how to use the SDK in your application, and control it in your tests.

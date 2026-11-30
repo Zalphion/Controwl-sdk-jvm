@@ -1,5 +1,3 @@
-package examples;
-
 import com.zalphion.controwl.ApplicationProperty;
 import com.zalphion.controwl.FeatureFlag;
 import org.assertj.core.api.Assertions;
@@ -7,13 +5,13 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-class AppModuleTest {
+class JavaAppModuleTest {
     // Define your own evaluation logic, independent of Controwl audiences and buckets.
     private final List<String> betaUsers = List.of("admin", "tester");
     private boolean dashboardGloballyEnabled = false;
     private int excitementLevel = 3;
 
-    private final AppModule module = new AppModule(
+    private final KotlinAppModule module = new KotlinAppModule(
         FeatureFlag.create(subject -> {
             final var isBetaUser = betaUsers.contains(subject.getId());
             if (isBetaUser || dashboardGloballyEnabled) {

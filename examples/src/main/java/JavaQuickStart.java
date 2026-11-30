@@ -1,9 +1,7 @@
-package examples;
-
 import com.zalphion.controwl.Controwl;
 import com.zalphion.controwl.FeatureFlag;
 
-public class Quickstart {
+public class JavaQuickStart {
 
     public static void main(String[] args) {
         // Build a client
@@ -13,6 +11,6 @@ public class Quickstart {
         final FeatureFlag myFeature = features.flag("my-feature", "default-variant");
 
         // evaluate it for a particular subject at any time
-        final String currentVariant = myFeature.getVariant("user1");
+        final String currentVariant = myFeature.evaluate("user1");
     }
 }

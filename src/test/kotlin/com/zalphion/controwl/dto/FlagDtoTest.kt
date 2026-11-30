@@ -54,7 +54,7 @@ class FlagDtoTest {
                 operator = OperatorDto.StringInSet(setOf(ceo.id)),
                 negated = false
             ),
-            buckets = listOf(BucketDto("what's a computer?", 100))
+            buckets = listOf(BucketDto("don't let them find out", 100))
         ),
         // audience (whales)
         TargetingRuleDto(
@@ -82,7 +82,7 @@ class FlagDtoTest {
     @Test
     fun `evaluate - matches override`() {
         assertThat(importantUpgrade.evaluate(admin)).isSuccess("onForTesting")
-        assertThat(importantUpgrade.evaluate(ceo)).isSuccess("what's a computer?")
+        assertThat(importantUpgrade.evaluate(ceo)).isSuccess("don't let them find out")
     }
 
     @Test

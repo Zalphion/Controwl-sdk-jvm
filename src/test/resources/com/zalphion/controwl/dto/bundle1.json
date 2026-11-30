@@ -1,0 +1,47 @@
+{
+  "flags": {
+    "dashboard": {
+      "saltHex": "CDE51E17BAC2CE09D57DAE38107E195C164DCBF59614FE576E68CDEA2AA3BD37",
+      "rules": [
+        {
+          "condition": {
+            "type": "single",
+            "attributeRef": { "type": "subjectId" },
+            "operator": {
+              "type": "stringInSet",
+              "operand": ["user1", "user2"]
+            },
+            "negated": false
+          },
+          "buckets": [{ "variantName": "on", "size": 100 }]
+        },
+        {
+          "condition": {
+            "type": "all",
+            "conditions": [
+              {
+                "attributeRef": { "type": "named", "name": "type" },
+                "operator": { "type": "stringEqualTo", "operand": "whale" },
+                "negated": true
+              },
+              {
+                "attributeRef": { "type": "named", "name": "monthlySpend" },
+                "operator": { "type": "numberGreaterThan", "operand": 1000.0 },
+                "negated": false
+              }
+            ]
+          },
+          "buckets": [{ "variantName": "off", "size": 100 }]
+        },
+        {
+          "condition": { "type": "none" },
+          "buckets": [
+            { "variantName": "off", "size": 80 },
+            { "variantName": "on", "size": 20 }
+          ]
+        }
+      ]
+    }
+  },
+  "properties": { "prop1": "prop one", "prop2": "prop two" }
+}

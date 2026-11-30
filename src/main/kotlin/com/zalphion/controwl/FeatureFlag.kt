@@ -1,9 +1,9 @@
 package com.zalphion.controwl
 
 fun interface FeatureFlag {
-    fun getVariant(subject: Subject): String
+    fun evaluate(subject: Subject): String
 
-    fun getVariant(subjectId: String) = getVariant(Subject.builder().build(subjectId))
+    fun evaluate(subjectId: String) = evaluate(Subject.builder().build(subjectId))
 
     companion object {
         @JvmStatic

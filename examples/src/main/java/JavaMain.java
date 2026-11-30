@@ -1,20 +1,18 @@
-package examples;
-
 import com.zalphion.controwl.Controwl;
 import io.javalin.Javalin;
 import io.javalin.http.ContentType;
 
-public class Main {
+public class JavaMain {
     public static void main(String[] args) throws Exception {
 
-        final Controwl source = Controwl.custom(
+        final var features = Controwl.custom(
                 System.getenv("CONTROWL_HOST"),
                 System.getenv("CONTROWL_SDK_KEY")
         ).preFetching();
 
-        final AppModule module = new AppModule(
-                source.flag("dashboard", "off"),
-                source.property("excitement", Integer::parseInt, 1)
+        final var module = new KotlinAppModule(
+                features.flag("dashboard", "off"),
+                features.property("excitement", Integer::parseInt, 1)
         );
 
         // Start a web server to server the dashboard

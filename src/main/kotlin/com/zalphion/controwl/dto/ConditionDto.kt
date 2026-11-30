@@ -30,6 +30,7 @@ sealed class ConditionDto {
     @JsonSerializable
     @PolymorphicLabel("all")
     data class All(val conditions: List<Single>) : ConditionDto() {
+        constructor(condition: Single, vararg conditions: Single): this(listOf(condition) + conditions)
         override fun evaluate(subject: Subject) =
             conditions.all { it.evaluate(subject) }
     }
@@ -41,3 +42,15 @@ sealed class ConditionDto {
             conditions.any { it.evaluate(subject) }
     }
 }
+
+@JsonSerializable
+@Polymorphic("type")
+sealed class AttributeRefDto
+
+@JsonSerializable
+@PolymorphicLabel("subjectId")
+data object SubjectIdAttributeRefDto : AttributeRefDto()
+
+@JsonSerializable
+@PolymorphicLabel("named")
+data class NamedAttributeRefDto(val name: String) : AttributeRefDto()

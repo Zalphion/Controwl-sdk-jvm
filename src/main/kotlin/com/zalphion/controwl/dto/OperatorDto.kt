@@ -41,6 +41,7 @@ sealed class OperatorDto {
     @JsonSerializable
     @PolymorphicLabel("stringInSet")
     data class StringInSet(val operand: Set<String>) : OperatorDto() {
+        constructor(vararg operands: String): this(operands.toSet())
         override fun evaluate(subject: Subject, ref: AttributeRefDto) =
             subject.ifString(ref) { it in operand }
     }
