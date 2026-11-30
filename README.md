@@ -1,7 +1,7 @@
 # Controwl SDK for JVM
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![License](https://img.shields.io/maven-central/v/com.zalphion.featurecontrol/sdk-java)](https://mvnrepository.com/artifact/com.zalphion.featurecontrol)
+[![License](https://img.shields.io/maven-central/v/com.zalphion.controwl/sdk)](https://mvnrepository.com/artifact/com.zalphion.controwl/sdk)
 
 Official Java/Kotlin SDK for Zalphion Controwl.
 Evaluate flags and subscribe to properties in your applications.
@@ -49,5 +49,5 @@ final String currentVariant = myFeature.evaluate("user1");
 
 ## Examples
 
-Check out the [Examples Module](https://github.com/Zalphion/FeatureControl-sdk-java/tree/main/examples)
+Check out the [Examples Module](https://github.com/Zalphion/Controwl-sdk-jvm/tree/main/examples)
 to learn how to use the SDK in your application, and control it in your tests.
